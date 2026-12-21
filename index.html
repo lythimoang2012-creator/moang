@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾味｜菜單經營實驗室</title>
+<style>
+:root{--ink:#24332f;--green:#315e4b;--mint:#eaf2ec;--cream:#fbf8f1;--orange:#d9824b;--line:#dce4dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(120deg,#244638,#47745c);color:white;padding:38px 20px}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+.eyebrow{letter-spacing:.12em;font-size:12px;opacity:.8}.hero h1{font-size:clamp(28px,5vw,42px);margin:10px 0}.hero p{max-width:650px;line-height:1.8;margin:0;color:#e5eee7}
+main{padding:28px 0 50px}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font:inherit}
+.tab{background:#e8eee8;color:var(--green)}.tab.active{background:var(--green);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 5px 20px #24463808}
+h2{margin:0 0 8px;font-size:22px} .muted{color:#697971;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff}
+.card h3{margin:0 0 5px}.price{color:var(--orange);font-weight:800;font-size:20px}
+.card label{display:block;margin-top:12px;font-size:14px;color:#53645b}
+select,input[type=range],input[type=number]{width:100%;margin-top:7px}
+select,input[type=number]{padding:9px;border:1px solid var(--line);border-radius:8px;background:white}
+.range-row{display:flex;align-items:center;gap:12px;margin:18px 0}.range-row label{flex:1}.range-row output{font-weight:800;color:var(--green);min-width:80px;text-align:right}
+.action{background:var(--orange);color:white;margin-top:14px}.result{background:var(--mint);border-radius:12px;padding:15px;margin-top:16px;line-height:1.8;display:none}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{background:#f2f6f1}
+footer{text-align:center;color:#78877e;padding:20px;font-size:13px}
+@media(max-width:600px){.panel{padding:16px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+<div class="eyebrow">MENU MANAGEMENT • CASE 01</div>
+<h1>拾味｜菜單經營實驗室</h1>
+<p>從「現有菜單排序」與「價格接受度」出發，觀察顧客偏好，協助新任經理做出更有依據的菜單決策。</p>
+</div></header>
+<main class="wrap">
+<div class="tabs">
+<button class="tab active" data-tab="sort">第 2 週｜現有菜單排序</button>
+<button class="tab" data-tab="price">第 6 週｜價格接受度</button>
+</div>
+<section id="sort" class="panel">
+<h2>現有菜單排序</h2><p class="muted">請依照你的偏好，為餐點選擇排序。可調整每道餐點的推薦位置，按下「產生排序結果」查看。</p>
+<div class="grid" id="menuCards"></div>
+<button class="action" id="sortBtn">產生排序結果</button>
+<div class="result" id="sortResult"></div>
+</section>
+<section id="price" class="panel" hidden>
+<h2>價格接受度測試</h2><p class="muted">選擇一道餐點，設定你認為合理、偏高及最高可接受的價格，模擬顧客價格感受。</p>
+<label for="dish">測試餐點</label><select id="dish"></select>
+<div class="range-row"><label for="fair">合理價格</label><input id="fair" type="range" min="80" max="500" step="10" value="180"><output id="fairOut">NT$180</output></div>
+<div class="range-row"><label for="high">稍高但仍可接受</label><input id="high" type="range" min="100" max="600" step="10" value="250"><output id="highOut">NT$250</output></div>
+<div class="range-row"><label for="max">最高可接受價格</label><input id="max" type="range" min="120" max="800" step="10" value="350"><output id="maxOut">NT$350</output></div>
+<button class="action" id="priceBtn">分析價格接受度</button>
+<div class="result" id="priceResult"></div>
+</section>
+<section class="panel">
+<h2>實驗紀錄</h2><p class="muted">此區可作為課堂案例紀錄。結果為使用者輸入的模擬資料，不代表真實市場調查。</p>
+<table><thead><tr><th>實驗項目</th><th>觀察重點</th><th>管理應用</th></tr></thead><tbody>
+<tr><td>菜單排序</td><td>顧客偏好與餐點吸引力</td><td>調整菜單呈現順序</td></tr>
+<tr><td>價格接受度</td><td>合理價格、價格上限</td><td>設定定價與促銷策略</td></tr>
+</tbody></table>
+</section>
+</main><footer>拾味｜菜單經營實驗室 · GitHub Pages Ready</footer>
+<script>
+const dishes=[
+{name:"招牌滷肉飯",desc:"經典主食・人氣選擇",price:100},
+{name:"香煎雞腿排",desc:"主餐・香煎料理",price:220},
+{name:"季節蔬菜拼盤",desc:"配菜・清爽健康",price:120},
+{name:"手作珍珠奶茶",desc:"飲品・店內特色",price:90},
+{name:"暖心牛肉麵",desc:"主食・濃郁湯頭",price:260},
+{name:"焦糖布丁",desc:"甜點・飯後享受",price:100}
+];
+const cards=document.getElementById("menuCards");
+dishes.forEach((d,i)=>{cards.insertAdjacentHTML("beforeend",`<article class="card"><h3>${d.name}</h3><div class="muted">${d.desc}</div><div class="price">NT$${d.price}</div><label>菜單呈現位置<select class="rank" data-i="${i}">${dishes.map((_,j)=>`<option value="${j+1}" ${i===j?"selected":""}>第 ${j+1} 位</option>`).join("")}</select></label></article>`)});
+document.getElementById("sortBtn").onclick=()=>{let order=[...document.querySelectorAll(".rank")].map(x=>({name:dishes[+x.dataset.i].name,rank:+x.value})).sort((a,b)=>a.rank-b.rank);let result=document.getElementById("sortResult");result.style.display="block";result.innerHTML="<strong>排序結果</strong><br>"+order.map((d,i)=>`${i+1}. ${d.name}`).join("<br>")};
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==b.dataset.tab&&s.id!=="");document.getElementById("sort").hidden=b.dataset.tab!=="sort";document.getElementById("price").hidden=b.dataset.tab!=="price";});
+const dishSel=document.getElementById("dish");dishes.forEach((d,i)=>dishSel.add(new Option(`${d.name}（目前 NT$${d.price}）`,i)));
+["fair","high","max"].forEach(id=>{let el=document.getElementById(id),out=document.getElementById(id+"Out");el.oninput=()=>out.value="NT$"+el.value});
+document.getElementById("priceBtn").onclick=()=>{let fair=+document.getElementById("fair").value,high=+document.getElementById("high").value,max=+document.getElementById("max").value,d=dishes[+dishSel.value],r=document.getElementById("priceResult");r.style.display="block";let valid=fair<=high&&high<=max;r.innerHTML=`<strong>${d.name}｜分析結果</strong><br>合理價格：NT$${fair}<br>稍高可接受：NT$${high}<br>最高可接受：NT$${max}<br><br>${valid?`建議測試定價可落在 NT$${fair}～${high}，並觀察顧客反應。`:"請調整價格區間，讓合理價格 ≤ 稍高價格 ≤ 最高可接受價格。"}<br><small>提醒：這是模擬分析，實際定價仍需蒐集顧客問卷及成本資料。</small>`};
+</script>
+</body></html>
